@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicotine Monitor - Progress</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="logo-text">NICOTINE WITHDRAWAL<br>MONITORING SYSTEM</div>
+    <div class="welcome-text" id="welcome-user">Welcome, User</div>
+    <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-border-all"></i>Dashboard</a>
+        <a href="daily_log.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i>Daily Log</a>
+        <a href="insights.html" class="nav-item"><i class="fa-solid fa-lightbulb"></i>Insights</a>
+        <a href="progress.html" class="nav-item active"><i class="fa-solid fa-chart-line"></i>Progress</a>
+    </nav>
+</aside>
+
+<button class="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<main class="main-content">
+    <header class="tech-banner-blue">
+        <div>
+            <h1><i class="fa-solid fa-chart-line" style="margin-right:10px;"></i> Longitudinal Recovery Progress</h1>
+            <p>Your craving & anxiety trajectory compared against the 30-day clinical dataset.</p>
+        </div>
+        <div class="view-controls">
+            <button class="view-btn active" id="tab-charts" onclick="switchProgressView('charts')">
+                <i class="fa-solid fa-chart-area"></i> Analytics Charts
+            </button>
+            <button class="view-btn" id="tab-history" onclick="switchProgressView('history')">
+                <i class="fa-solid fa-clock-rotate-left"></i> Log Timeline
+            </button>
+        </div>
+    </header>
+
+    <div id="view-charts" class="analytics-view active">
+        <div class="analytics-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-icon-sm" style="background:#CCFBF1; color:#0F766E;"><i class="fa-solid fa-wave-square"></i></div>
+                    <div class="chart-texts">
+                        <h3>Craving & Anxiety Trend vs. Kaggle 30-Day Benchmark</h3>
+                        <p>Tracks your logged craving/anxiety scores alongside expected population decay.</p>
+                    </div>
+                </div>
+                <div style="height:280px;"><canvas id="trendChart"></canvas></div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-icon-sm" style="background:#ECFDF5; color:#059669;"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="chart-texts">
+                            <h3>Smoke-Free vs. Relapse Ratio</h3>
+                            <p>Cumulative cessation consistency</p>
+                        </div>
+                    </div>
+                    <div style="height:230px;"><canvas id="statusChart"></canvas></div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-icon-sm" style="background:#EFF6FF; color:#2563EB;"><i class="fa-solid fa-bed"></i></div>
+                        <div class="chart-texts">
+                            <h3>Sleep Quality Distribution</h3>
+                            <p>Sleep stability across recorded logs</p>
+                        </div>
+                    </div>
+                    <div style="height:230px;"><canvas id="sleepChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-history" class="analytics-view">
+        <div class="card-box">
+            <div class="section-title">Chronological Symptom History (Linked List Traversal)</div>
+            <div class="timeline-container" id="timeline-list">Loading...</div>
+        </div>
+    </div>
+</main>
+
+<script src="../js/frontend_connector.js"></script>
+<script src="../js/progress.js"></script>
+</body>
+</html>

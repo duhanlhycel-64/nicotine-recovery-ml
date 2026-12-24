@@ -1,0 +1,6 @@
+.venv-1/
+.venv/
+__pycache__/
+*.pyc
+server/symptom_data.json
+server/users.json

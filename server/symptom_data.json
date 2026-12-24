@@ -1,0 +1,134 @@
+{
+  "juan": [],
+  "lhycelduhan": [
+    {
+      "date": "2026-12-24",
+      "status": "relapse",
+      "cravings": 6,
+      "anxiety": 5,
+      "mood": "Severe Irritability",
+      "sleep": "Good",
+      "triggers": [
+        "Social Pressure"
+      ],
+      "coping": [
+        "Delay 10 Mins"
+      ],
+      "physical": [],
+      "notes": "",
+      "username": "lhycelduhan",
+      "id": "b95b93a9-0a81-4f11-9e5f-ef548d07ec5f",
+      "timestamp": "2026-12-24T11:56:42.663795"
+    },
+    {
+      "date": "2026-12-23",
+      "status": "relapse",
+      "cravings": 8,
+      "anxiety": 6,
+      "mood": "Severe Irritability",
+      "sleep": "Very Poor",
+      "triggers": [
+        "Boredom",
+        "Fatigue"
+      ],
+      "coping": [
+        "Drinking Water",
+        "Delay 10 Mins"
+      ],
+      "physical": [
+        "Increased Appetite",
+        "Dry Throat"
+      ],
+      "notes": "",
+      "username": "lhycelduhan",
+      "id": "3b3b58f5-c202-4d22-a325-4203ff7b1bfd",
+      "timestamp": "2026-12-24T01:49:18.520038"
+    },
+    {
+      "date": "2026-12-22",
+      "status": "free",
+      "cravings": 9,
+      "anxiety": 7,
+      "mood": "None (Stable Mood)",
+      "sleep": "Poor",
+      "triggers": [],
+      "coping": [],
+      "physical": [],
+      "notes": "",
+      "username": "lhycelduhan",
+      "id": "2bf0d543-993f-4d09-aeef-9ec70c9b7788",
+      "timestamp": "2026-12-24T01:49:35.142991"
+    },
+    {
+      "date": "2026-12-21",
+      "status": "relapse",
+      "cravings": 5,
+      "anxiety": 7,
+      "mood": "None (Stable Mood)",
+      "sleep": "Good",
+      "triggers": [],
+      "coping": [],
+      "physical": [],
+      "notes": "",
+      "username": "lhycelduhan",
+      "id": "a3c79a99-4248-40e2-955c-5a14db9f0949",
+      "timestamp": "2026-12-24T01:49:45.802078"
+    }
+  ],
+  "default_user": [
+    {
+      "date": "2026-12-24",
+      "status": "relapse",
+      "cravings": 4,
+      "anxiety": 0,
+      "mood": "Severe Irritability",
+      "sleep": "Very Poor",
+      "triggers": [
+        "Caffeine/Coffee",
+        "Social Pressure"
+      ],
+      "coping": [
+        "Brisk Walk/Exercise"
+      ],
+      "physical": [
+        "Restlessness",
+        "Brain Fog",
+        "Dry Throat"
+      ],
+      "notes": "",
+      "username": "default_user",
+      "id": "5ab2e7ee-f669-49e9-acb3-76beb36e4cc8",
+      "timestamp": "2026-12-24T22:27:11.890299"
+    },
+    {
+      "date": "2026-12-23",
+      "status": "relapse",
+      "cravings": 5,
+      "anxiety": 7,
+      "mood": "None (Stable Mood)",
+      "sleep": "Poor",
+      "triggers": [],
+      "coping": [],
+      "physical": [],
+      "notes": "",
+      "username": "default_user",
+      "id": "94d7146d-2bb8-4c02-9552-c78725bf6d7a",
+      "timestamp": "2026-12-24T22:28:09.062861"
+    },
+    {
+      "date": "2026-12-22",
+      "status": "free",
+      "cravings": 7,
+      "anxiety": 10,
+      "mood": "None (Stable Mood)",
+      "sleep": "Very Poor",
+      "triggers": [],
+      "coping": [],
+      "physical": [],
+      "notes": "",
+      "username": "default_user",
+      "id": "b6d2d317-e2ea-40a4-be10-e1760954601d",
+      "timestamp": "2026-12-24T22:28:16.968870"
+    }
+  ]
+}

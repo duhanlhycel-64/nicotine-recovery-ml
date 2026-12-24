@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicotine Monitor - Daily Log</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="daily-log-page">
+<aside class="sidebar">
+    <div class="logo-text">NICOTINE WITHDRAWAL<br>MONITORING SYSTEM</div>
+    <div class="welcome-text" id="welcome-user">Welcome, User</div>
+    <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-border-all"></i>Dashboard</a>
+        <a href="daily_log.html" class="nav-item active"><i class="fa-solid fa-calendar-check"></i>Daily Log</a>
+        <a href="insights.html" class="nav-item"><i class="fa-solid fa-lightbulb"></i>Insights</a>
+        <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>Progress</a>
+    </nav>
+</aside>
+
+<button class="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<main class="main-content">
+    <header class="tech-banner-blue">
+        <div>
+            <h1>Daily Symptom & Craving Log</h1>
+            <p>Select your choices below to update your recovery history and ML risk profile.</p>
+        </div>
+        <input type="date" id="log-date" style="padding:8px 12px; border:1px solid #E2E8F0; border-radius:8px; font-size:13px;">
+    </header>
+
+    <form id="daily-log-form" onsubmit="submitDailyLog(event)">
+        <div class="card-box" style="margin-bottom:20px;">
+            <div class="section-title">Daily Nicotine Status <span style="color:#DC2626;">*</span></div>
+            <div class="status-buttons">
+                <button type="button" class="btn-status" id="btn-status-free" onclick="setStatus('free')">Nicotine-Free Today</button>
+                <button type="button" class="btn-status" id="btn-status-relapse" onclick="setStatus('relapse')">Relapse Occurred</button>
+            </div>
+        </div>
+
+        <div class="row-2-col">
+            <div class="card-box">
+                <div class="slider-header">
+                    <h3>Overall Craving Score (0–10)</h3>
+                </div>
+                <div class="slider-value-container">
+                    <span style="font-size:13px; color:#64748B;">Peak urge intensity today</span>
+                    <div class="slider-badge" id="craving-val">0</div>
+                </div>
+                <input type="range" id="cravings" min="0" max="10" value="0" oninput="document.getElementById('craving-val').textContent=this.value">
+                <div class="range-labels"><span>0 (None)</span><span>5 (Moderate)</span><span>10 (Severe)</span></div>
+            </div>
+
+            <div class="card-box">
+                <div class="slider-header">
+                    <h3>Daily Anxiety Score (0–10)</h3>
+                </div>
+                <div class="slider-value-container">
+                    <span style="font-size:13px; color:#64748B;">Composite anxiety & restlessness</span>
+                    <div class="slider-badge" id="anxiety-val">0</div>
+                </div>
+                <input type="range" id="anxiety" min="0" max="10" value="0" oninput="document.getElementById('anxiety-val').textContent=this.value">
+                <div class="range-labels"><span>0 (Calm)</span><span>5 (Tense)</span><span>10 (High Anxiety)</span></div>
+            </div>
+        </div>
+
+        <div class="row-2-col">
+            <div class="card-box">
+                <div class="section-title">Mood & Irritability Rating <span style="color:#DC2626;">*</span></div>
+                <div class="option-list" id="mood-options">
+                    <div class="option-item" data-value="None (Stable Mood)" onclick="selectSingleOption('mood', this)">
+                        <div class="option-content"><span class="option-dot"></span>Stable / Positive Mood</div>
+                    </div>
+                    <div class="option-item" data-value="Mild Irritability" onclick="selectSingleOption('mood', this)">
+                        <div class="option-content"><span class="option-dot"></span>Mild Irritability</div>
+                    </div>
+                    <div class="option-item" data-value="Moderate Low Mood" onclick="selectSingleOption('mood', this)">
+                        <div class="option-content"><span class="option-dot"></span>Moderate Low Mood</div>
+                    </div>
+                    <div class="option-item" data-value="Severe Irritability" onclick="selectSingleOption('mood', this)">
+                        <div class="option-content"><span class="option-dot"></span>Severe Irritability / Stress</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="section-title">Sleep Quality Rating <span style="color:#DC2626;">*</span></div>
+                <div class="option-list" id="sleep-options">
+                    <div class="option-item" data-value="Very Good" onclick="selectSingleOption('sleep', this)">
+                        <div class="option-content"><span class="option-dot"></span>Very Good (7.5–9 hrs restful)</div>
+                    </div>
+                    <div class="option-item" data-value="Good" onclick="selectSingleOption('sleep', this)">
+                        <div class="option-content"><span class="option-dot"></span>Good (6–7.5 hrs)</div>
+                    </div>
+                    <div class="option-item" data-value="Poor" onclick="selectSingleOption('sleep', this)">
+                        <div class="option-content"><span class="option-dot"></span>Poor (Interrupted / &lt;6 hrs)</div>
+                    </div>
+                    <div class="option-item" data-value="Very Poor" onclick="selectSingleOption('sleep', this)">
+                        <div class="option-content"><span class="option-dot"></span>Very Poor (Insomnia)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row-2-col">
+            <div class="card-box">
+                <div class="section-title">Craving Triggers Encountered</div>
+                <div class="chip-grid-2col" id="triggers-group">
+                    <label class="checkbox-label"><input type="checkbox" value="Work/Study Stress">Work / Study Stress</label>
+                    <label class="checkbox-label"><input type="checkbox" value="After Meals">After Meals</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Caffeine/Coffee">Caffeine / Coffee</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Social Pressure">Social Pressure</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Boredom">Boredom</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Fatigue">Fatigue</label>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="section-title">Craving Resistance / Coping Strategies</div>
+                <div class="chip-grid-2col" id="coping-group">
+                    <label class="checkbox-label"><input type="checkbox" value="Deep Breathing">Deep Breathing</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Drinking Water">Drinking Water</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Brisk Walk/Exercise">Brisk Walk / Exercise</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Sugar-Free Gum">Sugar-Free Gum</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Delay 10 Mins">10-Minute Delay</label>
+                    <label class="checkbox-label"><input type="checkbox" value="Task Distraction">Task Distraction</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-box">
+            <div class="section-title">Physical Withdrawal Symptoms & Notes</div>
+            <div class="chip-grid-3col" id="physical-group" style="margin-bottom:14px;">
+                <label class="checkbox-label"><input type="checkbox" value="Headache">Headache</label>
+                <label class="checkbox-label"><input type="checkbox" value="Restlessness">Restlessness</label>
+                <label class="checkbox-label"><input type="checkbox" value="Brain Fog">Brain Fog</label>
+                <label class="checkbox-label"><input type="checkbox" value="Increased Appetite">Increased Appetite</label>
+                <label class="checkbox-label"><input type="checkbox" value="Dry Throat">Dry Throat</label>
+                <label class="checkbox-label"><input type="checkbox" value="None">No Physical Symptoms</label>
+            </div>
+            <textarea id="notes" class="reflection-box" placeholder="Optional daily reflection or situational notes..."></textarea>
+
+            <div class="form-actions">
+                <a href="dashboard.html" class="btn-outline" style="text-decoration:none;">Cancel</a>
+                <button type="submit" class="btn-primary">Save & Analyze Risk</button>
+            </div>
+        </div>
+    </form>
+</main>
+
+<script src="../js/frontend_connector.js"></script>
+<script src="../js/daily_log.js"></script>
+</body>
+</html>

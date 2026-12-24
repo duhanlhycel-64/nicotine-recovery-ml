@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicotine Monitor - Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="logo-text">NICOTINE WITHDRAWAL<br>MONITORING SYSTEM</div>
+    <div class="welcome-text" id="welcome-user">Welcome, User</div>
+    <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item active"><i class="fa-solid fa-border-all"></i>Dashboard</a>
+        <a href="daily_log.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i>Daily Log</a>
+        <a href="insights.html" class="nav-item"><i class="fa-solid fa-lightbulb"></i>Insights</a>
+        <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>Progress</a>
+    </nav>
+</aside>
+
+<button class="sidebar-toggle-btn" onclick="document.body.classList.toggle('sidebar-collapsed')">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<main class="main-content">
+    <header class="tech-banner-blue">
+        <div>
+            <h1>Cessation Recovery Dashboard</h1>
+            <p id="today-date-label">Daily overview & ML relapse risk monitor</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <button type="button" class="btn-primary" onclick="openQuickLogModal()">Quick Log Today</button>
+            <a href="daily_log.html" class="btn-outline" style="text-decoration:none;">Full Symptom Form</a>
+        </div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card bg-green-light">
+            <div class="stat-label">SMOKE-FREE STREAK</div>
+            <div class="stat-number text-green" id="stat-streak">0d</div>
+        </div>
+        <div class="stat-card bg-blue-light">
+            <div class="stat-label">TOTAL LOGGED DAYS</div>
+            <div class="stat-number text-blue" id="stat-total">0</div>
+        </div>
+        <div class="stat-card bg-red-light">
+            <div class="stat-label">RELAPSE EVENTS</div>
+            <div class="stat-number text-red" id="stat-relapses">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">ML RISK & TOMORROW FORECAST</div>
+            <div class="stat-number" id="stat-ml-risk" style="font-size:18px;">--</div>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="left-column">
+            <div class="daily-card" id="daily-status-card">
+                <div class="daily-title" id="daily-status-title">No Entry Logged Today</div>
+                <div class="daily-sub" id="daily-status-sub">Click any date on the calendar or "Quick Log Today" to record your daily status.</div>
+            </div>
+
+            <div class="card-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <div class="section-title" style="margin:0;">Recent Behavioral Logs</div>
+                    <button type="button" class="btn-today" onclick="handleUndo()">Undo Last</button>
+                </div>
+                <div class="activity-list" id="recent-activity-list">
+                    <div class="no-activity">Loading logs...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <strong style="font-size:15px;">Recovery Calendar</strong>
+                <button type="button" class="btn-today" onclick="resetCalendarToday()">Today</button>
+            </div>
+            <div class="month-selector">
+                <span class="nav-arrow" onclick="changeMonth(-1)">&lsaquo;</span>
+                <span id="calendar-month-label">Month Year</span>
+                <span class="nav-arrow" onclick="changeMonth(1)">&rsaquo;</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <div class="calendar-footer">Click any date to log, edit, or delete that day's record.</div>
+        </div>
+    </div>
+</main>
+
+<!-- Direct Calendar Quick-Log Modal -->
+<div class="modal-overlay" id="quick-log-modal">
+    <div class="modal-content" style="width:460px;">
+        <div class="modal-header">
+            <div class="modal-title" id="modal-date-title">Log Entry</div>
+            <button type="button" class="close-modal" onclick="closeQuickLogModal()">&times;</button>
+        </div>
+
+        <div class="form-section">
+            <label class="form-label">Nicotine Status *</label>
+            <div class="status-buttons">
+                <button type="button" class="btn-status" id="m-btn-free" onclick="setModalStatus('free')">Nicotine-Free</button>
+                <button type="button" class="btn-status" id="m-btn-relapse" onclick="setModalStatus('relapse')">Relapse</button>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+                <span class="form-label" style="margin:0;">Craving Score (0–10)</span>
+                <strong id="m-craving-val">0</strong>
+            </div>
+            <input type="range" id="m-cravings" min="0" max="10" value="0" oninput="document.getElementById('m-craving-val').textContent=this.value">
+        </div>
+
+        <div class="form-section">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+                <span class="form-label" style="margin:0;">Anxiety Score (0–10)</span>
+                <strong id="m-anxiety-val">0</strong>
+            </div>
+            <input type="range" id="m-anxiety" min="0" max="10" value="0" oninput="document.getElementById('m-anxiety-val').textContent=this.value">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+            <div>
+                <label class="form-label">Mood</label>
+                <select id="m-mood" style="width:100%; padding:8px; border:1px solid #E2E8F0; border-radius:8px; background:#fff;">
+                    <option value="">Select mood...</option>
+                    <option value="None (Stable Mood)">Stable Mood</option>
+                    <option value="Mild Irritability">Mild Irritability</option>
+                    <option value="Moderate Low Mood">Moderate Low Mood</option>
+                    <option value="Severe Irritability">Severe Irritability</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Sleep Quality</label>
+                <select id="m-sleep" style="width:100%; padding:8px; border:1px solid #E2E8F0; border-radius:8px; background:#fff;">
+                    <option value="">Select sleep...</option>
+                    <option value="Very Good">Very Good</option>
+                    <option value="Good">Good</option>
+                    <option value="Poor">Poor</option>
+                    <option value="Very Poor">Very Poor</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <label class="form-label">Notes (Optional)</label>
+            <textarea id="m-notes" placeholder="Brief note for this date..." style="min-height:65px;"></textarea>
+        </div>
+
+        <div class="modal-footer" style="justify-content:space-between;">
+            <button type="button" class="btn-outline" id="m-delete-btn" onclick="deleteModalLog()" style="color:#DC2626; border-color:#FECACA; display:none;">Delete Entry</button>
+            <div style="display:flex; gap:8px; margin-left:auto;">
+                <button type="button" class="btn-cancel" onclick="closeQuickLogModal()">Cancel</button>
+                <button type="button" class="btn-save" onclick="saveModalLog()">Save Entry</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/frontend_connector.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

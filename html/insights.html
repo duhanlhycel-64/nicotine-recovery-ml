@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nicotine Monitor - Recovery Insights</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="page-container">
+<aside class="sidebar">
+    <div class="logo-text">NICOTINE WITHDRAWAL<br>MONITORING SYSTEM</div>
+    <div class="welcome-text" id="welcome-user">Personal Recovery Tracker</div>
+    <nav class="nav-menu">
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-border-all"></i>Dashboard</a>
+        <a href="daily_log.html" class="nav-item"><i class="fa-solid fa-calendar-check"></i>Daily Log</a>
+        <a href="insights.html" class="nav-item active"><i class="fa-solid fa-lightbulb"></i>Insights</a>
+        <a href="progress.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>Progress</a>
+    </nav>
+</aside>
+
+<button class="sidebar-toggle-btn" id="sidebar-toggle-btn" onclick="toggleSidebar()">
+    <i class="fa-solid fa-chevron-left"></i>
+</button>
+
+<main class="main-content">
+    <header class="tech-banner-blue">
+        <div>
+            <h1>Recovery Insights & Craving Check</h1>
+            <p id="dataset-subtitle">Personalized guidance powered by our 30-day cessation dataset.</p>
+        </div>
+        <div class="view-controls">
+            <button class="view-btn active" id="btn-timeline" onclick="switchView('timeline')">My Insights</button>
+            <button class="view-btn" id="btn-analytics" onclick="switchView('analytics')">Helpful Tips</button>
+        </div>
+    </header>
+
+    <div id="panel-insights">
+        <div class="ml-panel">
+            <div class="insight-section-header">
+                <span style="font-weight:700; font-size:14px;">INTERACTIVE CRAVING & RELAPSE CHECK</span>
+                <button type="button" class="btn-today" onclick="loadLatestUserPrediction()">Sync With My Latest Log</button>
+            </div>
+
+            <div class="ml-grid">
+                <div class="ml-result-box">
+                    <div style="font-size:13px; color:#64748B; margin-bottom:14px;">
+                        Adjust the sliders below to test how sleep, anxiety, or coping habits affect your day:
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                            <span>How strong are your cravings?</span><strong id="sim-cravings-val">0 / 10</strong>
+                        </div>
+                        <input type="range" id="sim-cravings" min="0" max="10" value="0" oninput="runMlSimulation()">
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                            <span>How anxious or stressed do you feel?</span><strong id="sim-anxiety-val">0 / 10</strong>
+                        </div>
+                        <input type="range" id="sim-anxiety" min="0" max="10" value="0" oninput="runMlSimulation()">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                        <div>
+                            <label style="font-size:12.5px; color:#475569; display:block; margin-bottom:4px;">Smoke-Free Days</label>
+                            <input type="number" id="sim-days" min="0" max="365" value="1" onchange="runMlSimulation()" style="width:100%; padding:8px 10px; border:1px solid #E2E8F0; border-radius:8px;">
+                        </div>
+                        <div>
+                            <label style="font-size:12.5px; color:#475569; display:block; margin-bottom:4px;">Last Night's Sleep</label>
+                            <select id="sim-sleep" onchange="runMlSimulation()" style="width:100%; padding:8px 10px; border:1px solid #E2E8F0; border-radius:8px; background:#fff;">
+                                <option value="10">Very Good</option>
+                                <option value="7.5" selected>Good</option>
+                                <option value="5">Poor</option>
+                                <option value="2.5">Very Poor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div>
+                            <label style="font-size:12.5px; color:#475569; display:block; margin-bottom:4px;">Triggers Encountered</label>
+                            <input type="number" id="sim-triggers" min="0" max="10" value="0" onchange="runMlSimulation()" style="width:100%; padding:8px 10px; border:1px solid #E2E8F0; border-radius:8px;">
+                        </div>
+                        <div>
+                            <label style="font-size:12.5px; color:#475569; display:block; margin-bottom:4px;">Coping Habits Used</label>
+                            <input type="number" id="sim-coping" min="0" max="10" value="0" onchange="runMlSimulation()" style="width:100%; padding:8px 10px; border:1px solid #E2E8F0; border-radius:8px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ml-result-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span style="font-size:12px; color:#64748B; font-weight:600;">TODAY'S OUTLOOK</span>
+                            <span class="risk-pill risk-LOW" id="ml-risk-badge">Strong Resistance Day</span>
+                        </div>
+
+                        <div style="font-size:24px; font-weight:700; color:#0F172A; margin-bottom:6px;" id="ml-resistance-text">
+                            --% Chance to Stay Smoke-Free
+                        </div>
+
+                        <div style="height:8px; background:#FEE2E2; border-radius:999px; overflow:hidden; margin-bottom:14px;">
+                            <div id="ml-resistance-bar" style="width:75%; height:100%; background:#059669; transition:width 0.3s ease;"></div>
+                        </div>
+
+                        <p style="font-size:13.5px; color:#334155; line-height:1.55; margin-bottom:14px;" id="ml-explanation">
+                            Loading your personalized summary...
+                        </p>
+                    </div>
+
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;">
+                        <div style="font-size:12.5px; color:#0F766E; font-weight:600;" id="ml-dataset-compare">
+                            Comparing with 30-day study average...
+                        </div>
+                        <div style="font-size:12.5px; color:#475569;">
+                            <strong>Tomorrow's Expected Craving:</strong> <span id="ml-next-craving">-- / 10</span>
+                        </div>
+                        <div style="font-size:12.5px; color:#475569;">
+                            <strong>Recommended Focus (<span id="ml-persona-name">--</span>):</strong> <span id="ml-persona-strategy">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insight-container">
+            <div class="insight-section-header">
+                <span style="font-weight:700; font-size:14px;">YOUR CURRENT RECOVERY STAGE</span>
+                <div class="insight-badge-count" id="active-count">0 notes</div>
+            </div>
+
+            <div id="insights-list">Loading...</div>
+
+            <div style="margin-top: 24px; margin-bottom: 14px; font-weight:700; font-size:14px;">
+                YOUR MOST COMMON PATTERNS
+            </div>
+
+            <div class="ranking-grid">
+                <div class="rank-card">
+                    <div class="rank-header"><div class="rank-title">Top Triggers</div></div>
+                    <div class="rank-list" id="list-triggers"><div class="empty-state-text">No triggers logged yet.</div></div>
+                </div>
+                <div class="rank-card">
+                    <div class="rank-header"><div class="rank-title">Most Used Coping Habits</div></div>
+                    <div class="rank-list" id="list-coping"><div class="empty-state-text">No coping habits logged yet.</div></div>
+                </div>
+                <div class="rank-card">
+                    <div class="rank-header"><div class="rank-title">Frequent Symptoms</div></div>
+                    <div class="rank-list" id="list-symptoms"><div class="empty-state-text">No symptoms logged yet.</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="panel-guidelines" class="hidden">
+        <div class="section-container">
+            <div class="insight-section-header"><span style="font-weight:700; font-size:14px;">PRACTICAL RECOVERY TIPS</span></div>
+            <div class="guide-card">
+                <div class="gc-header"><div>The 10-Minute Delay Rule</div></div>
+                <div class="gc-text">Most acute nicotine cravings peak and fade within 5 to 10 minutes. Drink a glass of cold water or step outside when an urge hits.</div>
+            </div>
+            <div class="guide-card">
+                <div class="gc-header"><div>Protect Your Sleep</div></div>
+                <div class="gc-text">In our 30-day dataset, participants with poor sleep reported noticeably higher morning cravings and irritability.</div>
+            </div>
+            <div class="guide-card">
+                <div class="gc-header"><div>Replace Routine Triggers</div></div>
+                <div class="gc-text">Pair coffee breaks or post-meal moments with sugar-free gum or a short walk to break habitual nicotine cues.</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="../js/frontend_connector.js"></script>
+<script src="../js/insights.js"></script>
+</body>
+</html>
